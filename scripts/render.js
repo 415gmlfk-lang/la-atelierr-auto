@@ -83,7 +83,7 @@ function pageHtml(text, index, total) {
   const lines = text.split("\n").map((l) => (l.trim() ? esc(l) : "&nbsp;")).join("<br>");
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${baseCss}
     .wrap { position: absolute; left: 133px; right: 90px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 110px; }
-    .txt { font-size: 41px; font-weight: 300; line-height: 1.82; letter-spacing: 0.01em; color: #36322d; }
+    .txt { font-size: 40px; font-weight: 400; line-height: 1.86; letter-spacing: 0.05em; word-spacing: 0.1em; color: #3b3835; }
   </style></head><body><div class="card">
     <div class="wrap"><div class="txt">${lines}</div></div>
     ${footer(index, total)}
