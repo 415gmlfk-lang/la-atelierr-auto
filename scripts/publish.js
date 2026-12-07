@@ -3,7 +3,7 @@
 // Optional env: DRY_RUN=true (validate only, do not post), CONTENT_FILE
 const fs = require("fs");
 const path = require("path");
-const { ROOT, config, resolveContent } = require("./lib");
+const { ROOT, config, resolveContent, slideCount } = require("./lib");
 
 const GRAPH = process.env.GRAPH_VERSION || config.graphVersion;
 const IG_ID = process.env.IG_USER_ID;
@@ -66,8 +66,9 @@ async function main() {
 
   const dir = path.join(ROOT, "images", id);
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort() : [];
-  if (files.length !== data.slides.length) {
-    throw new Error(`렌더된 이미지(${files.length}장)와 슬라이드 수(${data.slides.length}장)가 다릅니다. render를 먼저 실행하세요.`);
+  const expected = slideCount(data);
+  if (files.length !== expected) {
+    throw new Error(`렌더된 이미지(${files.length}장)와 예상 장수(${expected}장)가 다릅니다. render를 먼저 실행하세요.`);
   }
 
   if (DRY) {

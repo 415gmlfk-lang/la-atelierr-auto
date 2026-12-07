@@ -1,13 +1,16 @@
 {
   "handle": "@la.atelierr",
-  "brand": "LA ATELIERR",
+  "profileName": "la.atelierr",
+  "tagline": "좋은 글귀 기록",
+  "ctaHeading": ["팔로우하고", "좋은 글귀 받아가세요"],
+  "ctaButton": "팔로우",
   "branch": "main",
   "graphVersion": "v26.0",
   "limits": {
-    "headingMax": 28,
-    "bodyMax": 150,
-    "captionMax": 2200,
-    "slidesMin": 2,
-    "slidesMax": 10
+    "titleMax": 24,
+    "lineMax": 20,
+    "pagesMin": 1,
+    "pagesMax": 8,
+    "captionMax": 2200
   }
 }
