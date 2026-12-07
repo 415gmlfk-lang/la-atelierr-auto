@@ -1,0 +1,13 @@
+{
+  "handle": "@la.atelierr",
+  "brand": "LA ATELIERR",
+  "branch": "main",
+  "graphVersion": "v26.0",
+  "limits": {
+    "headingMax": 28,
+    "bodyMax": 150,
+    "captionMax": 2200,
+    "slidesMin": 2,
+    "slidesMax": 10
+  }
+}

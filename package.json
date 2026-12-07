@@ -1,0 +1,13 @@
+{
+  "name": "la-atelierr-auto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram card news auto publisher (render -> host on GitHub -> publish via Graph API)",
+  "scripts": {
+    "render": "node scripts/render.js",
+    "publish": "node scripts/publish.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

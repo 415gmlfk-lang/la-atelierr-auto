@@ -1,0 +1,85 @@
+name: post-instagram
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true면 이미지만 만들고 인스타에는 올리지 않습니다 (테스트용)"
+        type: boolean
+        default: true
+      content_file:
+        description: "올릴 콘텐츠 파일 (비워 두면 오늘 날짜 content/YYYY-MM-DD.json)"
+        type: string
+        default: ""
+  # 매일 자동 실행은 테스트가 끝난 뒤 아래 두 줄의 # 를 지워서 켭니다.
+  # 아래는 한국시간 오후 2시(UTC 05:00)입니다. GitHub 사정으로 몇 분 늦을 수 있어요.
+  # schedule:
+  #   - cron: "0 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Seoul
+      CONTENT_FILE: ${{ inputs.content_file }}
+      # 예약 실행(schedule)일 때는 inputs가 비어 있으므로 dry_run 미지정 = 실제 게시
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Korean fonts and Chromium
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y fonts-noto-cjk
+          npx playwright install --with-deps chromium
+
+      - name: Render card images
+        run: node scripts/render.js
+
+      - name: Upload images as artifact (for checking)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: images/
+          retention-days: 7
+
+      - name: Commit images (needed so Instagram can fetch them)
+        if: env.DRY_RUN != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git diff --cached --quiet || git commit -m "chore: add card images"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Publish to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node scripts/publish.js
+
+      - name: Record posted marker
+        if: env.DRY_RUN != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted
+          git diff --cached --quiet || git commit -m "chore: mark as posted"
+          git pull --rebase origin main
+          git push origin HEAD:main
