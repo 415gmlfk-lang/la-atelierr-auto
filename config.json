@@ -1,8 +1,11 @@
 {
   "handle": "@la.atelierr",
   "profileName": "la.atelierr",
-  "tagline": "좋은 글귀 기록",
-  "ctaHeading": ["팔로우하고", "좋은 글귀 받아가세요"],
+  "tagline": "흔들림을 사유로 바꾸는 기록",
+  "ctaHeading": [
+    "팔로우하고",
+    "좋은 글귀 받아가세요"
+  ],
   "ctaButton": "팔로우",
   "branch": "main",
   "graphVersion": "v26.0",

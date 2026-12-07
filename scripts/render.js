@@ -49,6 +49,7 @@ function paperTexture() {
 const bgUri = assetDataUri("background");
 const BG = bgUri ? `url("${bgUri}")` : paperTexture();
 const avatarUri = assetDataUri("avatar");
+const ctaBgUri = assetDataUri("cta-background");
 
 const FONT = `"Pretendard", "Noto Sans CJK KR", "Noto Sans KR", sans-serif`;
 
@@ -94,17 +95,19 @@ function followHtml(index, total) {
   const avatar = avatarUri
     ? `<img class="av" src="${avatarUri}">`
     : `<div class="av ph">la</div>`;
+  const cardBg = ctaBgUri ? `url("${ctaBgUri}")` : BG;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${baseCss}
-    .shade { position: absolute; inset: 0; background: rgba(48, 43, 38, 0.66); }
-    .head { position: absolute; left: 0; right: 0; top: 470px; text-align: center; color: #fff; font-size: 54px; font-weight: 500; line-height: 1.45; letter-spacing: 0.005em; }
+    .card { background: ${cardBg}; background-size: cover; background-position: center; }
+    .shade { position: absolute; inset: 0; background: rgba(46, 41, 36, ${ctaBgUri ? 0.5 : 0.66}); }
+    .head { position: absolute; left: 0; right: 0; top: 470px; text-align: center; color: #fff; font-size: 52px; font-weight: 300; line-height: 1.55; letter-spacing: 0.01em; }
     .box { position: absolute; left: 90px; right: 90px; top: 700px; height: 176px; background: #fff; border-radius: 30px;
            display: flex; align-items: center; padding: 0 36px; box-shadow: 0 10px 40px rgba(0,0,0,0.18); }
     .av { width: 106px; height: 106px; border-radius: 50%; object-fit: cover; flex: none; }
     .av.ph { background: #2f2b27; color: #f2eee6; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 400; letter-spacing: 0.02em; }
     .meta { margin-left: 28px; flex: 1; min-width: 0; }
-    .nm { font-size: 38px; font-weight: 700; color: #1d1b19; letter-spacing: 0; }
-    .tg { margin-top: 8px; font-size: 27px; color: #6f6a63; font-weight: 400; }
-    .btn { flex: none; background: #3b6ef0; color: #fff; font-size: 31px; font-weight: 600; padding: 20px 44px; border-radius: 18px; }
+    .nm { font-size: 37px; font-weight: 500; color: #2a2622; letter-spacing: 0.01em; }
+    .tg { margin-top: 8px; font-size: 27px; color: #6f6a63; font-weight: 300; letter-spacing: 0.01em; }
+    .btn { flex: none; background: #3b6ef0; color: #fff; font-size: 30px; font-weight: 500; padding: 20px 44px; border-radius: 18px; letter-spacing: 0.01em; }
   </style></head><body><div class="card">
     <div class="shade"></div>
     <div class="head">${esc(h1)}<br>${esc(h2)}</div>
