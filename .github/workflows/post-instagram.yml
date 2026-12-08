@@ -11,9 +11,9 @@ on:
         description: "올릴 콘텐츠 파일 (비워 두면 오늘 날짜 content/YYYY-MM-DD.json)"
         type: string
         default: ""
-  # 매주 화·목 한국시간 밤 9시(UTC 12:00)에 자동 게시합니다. GitHub 사정으로 몇 분 늦을 수 있어요.
+  # 매일 한국시간 저녁 8시 37분(UTC 11:37)에 자동 게시합니다. 정각을 피해 예약이 덜 밀리게 했어요. GitHub 사정으로 몇 분 늦을 수 있어요.
   schedule:
-    - cron: "0 12 * * 2,4"
+    - cron: "37 11 * * *"
 
 permissions:
   contents: write
